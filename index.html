@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MGH Räucherhäuser nach Maß</title>
+
+  <style>
+    :root {
+      --dark: #2b160c;
+      --brown: #5a351f;
+      --gold: #c89b52;
+      --cream: #f7efe3;
+      --light: #fffaf2;
+      --text: #321f14;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background: var(--cream);
+      color: var(--text);
+    }
+
+    header {
+      background: linear-gradient(90deg, #2b160c, #4a2b18);
+      color: white;
+      padding: 24px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      width: 160px;
+      height: 160px;
+      border: 3px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #f8e2b8;
+      font-weight: bold;
+    }
+
+    .logo strong {
+      font-size: 54px;
+      line-height: 1;
+    }
+
+    .logo span {
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      color: #fff3db;
+      text-decoration: none;
+      margin-left: 35px;
+      font-size: 18px;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .hero {
+      min-height: 520px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 60px 7%;
+      background: linear-gradient(90deg, #f6eadc 0%, #e3c7a5 100%);
+    }
+
+    .hero h1 {
+      font-size: 58px;
+      line-height: 1.05;
+      margin: 0 0 20px;
+    }
+
+    .hero p {
+      font-size: 22px;
+      max-width: 500px;
+      line-height: 1.5;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 16px 28px;
+      background: var(--brown);
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    .btn:hover {
+      background: var(--dark);
+    }
+
+    .hero img {
+      width: 100%;
+      max-height: 520px;
+      object-fit: cover;
+      border-radius: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.35);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: 35px 7%;
+      background: var(--light);
+      text-align: center;
+    }
+
+    .feature {
+      border-right: 1px solid #d8c4aa;
+      padding: 10px 20px;
+    }
+
+    .feature:last-child {
+      border-right: none;
+    }
+
+    .feature h3 {
+      margin-bottom: 8px;
+      font-size: 17px;
+      text-transform: uppercase;
+    }
+
+    .cards {
+      padding: 50px 7%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: #fff8ed;
+      padding: 35px;
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(0,0,0,.08);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 28px;
+    }
+
+    .card ul {
+      padding-left: 20px;
+    }
+
+    .steps {
+      text-align: center;
+      padding: 30px 7%;
+    }
+
+    .steps h2,
+    .gallery h2 {
+      font-size: 32px;
+    }
+
+    .step-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .step-number {
+      width: 42px;
+      height: 42px;
+      background: var(--brown);
+      color: white;
+      border-radius: 50%;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .gallery {
+      padding: 40px 7%;
+      text-align: center;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 25px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      box-shadow: 0 8px 22px rgba(0,0,0,.2);
+      height: 240px;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 14px;
+      background: linear-gradient(transparent, rgba(0,0,0,.75));
+      color: white;
+      font-size: 17px;
+      text-align: left;
+    }
+
+    .cta {
+      margin: 40px 7%;
+      background: #e6c99e;
+      border-radius: 18px;
+      padding: 35px;
+      display: grid;
+      grid-template-columns: 180px 1fr auto;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .cta-logo {
+      font-size: 52px;
+      border-right: 1px solid #9b6d3a;
+      color: var(--brown);
+      font-weight: bold;
+    }
+
+    footer {
+      background: var(--dark);
+      color: #fff3db;
+      text-align: center;
+      padding: 22px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 900px) {
+      header,
+      .hero,
+      .cta {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      header {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      nav a {
+        margin: 0 10px;
+      }
+
+      .features,
+      .cards,
+      .step-row,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .cta-logo {
+        border-right: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <strong>MGH</strong>
+    <span>Räucherhäuser</span>
+    <span>nach Maß</span>
+  </div>
+
+  <nav>
+    <a href="#">Start</a>
+    <a href="#ueber">Über uns</a>
+    <a href="#raeucherhaus">Dein Räucherhaus</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Dein Zuhause<br>als Räucherhaus</h1>
+    <p>
+      Wir fertigen dein persönliches Haus detailgetreu als Räucherhaus –
+      ein einzigartiges handwerkliches Kunstwerk.
+    </p>
+    <a class="btn" href="#kontakt">✉ Jetzt anfragen</a>
+  </div>
+
+  <img src="Fertig.jpg" alt="Fertiges beleuchtetes Räucherhaus">
+</section>
+
+<section class="features">
+  <div class="feature">
+    <h3>Handarbeit</h3>
+    <p>Jedes Stück ist ein liebevoll gefertigtes Unikat.</p>
+  </div>
+  <div class="feature">
+    <h3>Hochwertige Materialien</h3>
+    <p>Ausgewählte und langlebige Materialien.</p>
+  </div>
+  <div class="feature">
+    <h3>Nach Vorlage</h3>
+    <p>Dein Haus detailgetreu umgesetzt.</p>
+  </div>
+  <div class="feature">
+    <h3>Perfekt als Geschenk</h3>
+    <p>Ein besonderes Erinnerungsstück.</p>
+  </div>
+</section>
+
+<section class="cards">
+  <div class="card" id="ueber">
+    <h2>Über unsere Handwerkskunst</h2>
+    <p>
+      In liebevoller Handarbeit entstehen unsere Räucherhäuser aus hochwertigen Materialien.
+      Jedes Stück wird individuell gefertigt und orientiert sich am traditionellen Stil
+      des Erzgebirges.
+    </p>
+  </div>
+
+  <div class="card" id="raeucherhaus">
+    <h2>Dein individuelles Räucherhaus</h2>
+    <p>
+      Sende uns ein Foto deines Hauses und wir verwandeln es in ein einzigartiges Räucherhaus.
+    </p>
+    <ul>
+      <li>Individuelle Gestaltung nach Vorlage</li>
+      <li>Handarbeit & hochwertige Materialien</li>
+      <li>Perfekt als Geschenk oder Erinnerungsstück</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Räucherhaus mit Atmosphäre</h2>
+    <p>
+      Unsere Räucherhäuser sind nicht nur dekorativ, sondern schaffen durch Licht
+      und Räucherduft eine besonders gemütliche Stimmung.
+    </p>
+  </div>
+</section>
+
+<section class="steps">
+  <h2>So funktioniert es</h2>
+
+  <div class="step-row">
+    <div>
+      <div class="step-number">1</div>
+      <p>Du sendest uns Bilder deines Hauses</p>
+    </div>
+    <div>
+      <div class="step-number">2</div>
+      <p>Wir erstellen einen Entwurf</p>
+    </div>
+    <div>
+      <div class="step-number">3</div>
+      <p>Nach Freigabe beginnt die Fertigung</p>
+    </div>
+    <div>
+      <div class="step-number">4</div>
+      <p>Du erhältst dein einzigartiges Räucherhaus</p>
+    </div>
+  </div>
+</section>
+
+<section class="gallery">
+  <h2>Vom Original zum fertigen Räucherhaus</h2>
+
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="Vorlage.jpg" alt="Original Gebäude">
+      <div class="caption">1. Deine Vorlage</div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="Bau.jpg" alt="Bauphase Räucherhaus">
+      <div class="caption">2. Handarbeit in Perfektion</div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="Fertig.jpg" alt="Fertiges Räucherhaus">
+      <div class="caption">3. Fertiges Unikat</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="kontakt">
+  <div class="cta-logo">MGH</div>
+
+  <div>
+    <h2>Jetzt dein individuelles Räucherhaus anfragen</h2>
+    <p>Schick uns dein Haus – wir machen daraus ein Unikat.</p>
+  </div>
+
+  <a class="btn" href="justingrubel08@gmail.com">Anfrage starten</a>
+</section>
+
+<footer>
+  © 2026 MGH Räucherhäuser nach Maß – Handgefertigte Unikate im erzgebirgischen Stil
+</footer>
+
+</body>
+</html>
